@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultor Bíblico IA - A Palavra de Deus ao alcance de uma pergunta. Consulte as Escrituras com inteligência artificial especializada.">
+    <meta name="keywords" content="bíblia, consultor bíblico, IA, inteligência artificial, escrituras, versículos, estudo bíblico, NVI, ACF, AA">
+    <meta name="author" content="Consultor Bíblico IA">
+    <title>Consultor Bíblico IA | A Palavra de Deus ao alcance de uma pergunta</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📖%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #D4AF37;
+            --primary-dark: #B8941F;
+            --primary-light: #F0D975;
+            --secondary: #3b82f6;
+            --secondary-dark: #1e3a8a;
+            --accent: #FBD33B;
+            --dark: #0f172a;
+            --dark-lighter: #1e293b;
+            --gray: #64748b;
+            --light: #fef3c7;
+            --white: #ffffff;
+            --success: #22c55e;
+            --gradient-primary: linear-gradient(135deg, #D4AF37 0%, #F0D975 100%);
+            --gradient-secondary: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+            --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --gradient-hero: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            --gradient-divine: linear-gradient(135deg, #D4AF37 0%, #F0D975 50%, #FBD33B 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            opacity: 0.03;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--gradient-divine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-nav {
+            padding: 0.5rem 1.5rem;
+            background: var(--gradient-divine);
+            color: var(--dark) !important;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-nav::after {
+            display: none !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 2rem 80px;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23D4AF37" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 1s ease;
+        }
+        
+        .gradient-text {
+            background: var(--gradient-divine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.25rem;
+            color: #e0f2fe;
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease 0.2s both;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            animation: slideInLeft 1s ease 0.4s both;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            color: white;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .badge i {
+            color: var(--accent);
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: slideInLeft 1s ease 0.6s both;
+        }
+        
+        .btn-hero {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-hero-primary {
+            background: var(--gradient-divine);
+            color: var(--dark);
+        }
+        
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn-hero-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-hero-secondary:hover {
+            background: white;
+            color: var(--secondary-dark);
+            transform: translateY(-3px);
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+        
+        .app-mockup {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            background: var(--gradient-dark);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        
+        .app-screen {
+            background: #1e293b;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .app-header {
+            background: var(--gradient-divine);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .app-header-icon {
+            font-size: 2.5rem;
+        }
+        
+        .app-header-text h3 {
+            color: var(--dark);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+        
+        .app-header-text p {
+            color: var(--dark-lighter);
+            font-size: 0.875rem;
+        }
+        
+        .app-content {
+            padding: 1.5rem;
+            background: #0f172a;
+        }
+        
+        .query-example {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            color: #e0f2fe;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .response-example {
+            background: rgba(212, 175, 55, 0.05);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 1.25rem;
+            color: #fef3c7;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .verse-ref-demo {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--primary);
+            padding: 3px 8px;
+            border-radius: 8px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin: 0 3px;
+            cursor: pointer;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Trust Section */
+        .trust-section {
+            padding: 60px 2rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        
+        .trust-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .trust-card {
+            display: inline-block;
+            background: white;
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .trust-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .trust-icon {
+            font-size: 3rem;
+        }
+        
+        .trust-text {
+            text-align: left;
+        }
+        
+        .trust-text h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .trust-text p {
+            color: var(--gray);
+            font-size: 1rem;
+            margin: 0;
+        }
+        
+        .trust-stats {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-divine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 2rem;
+            background: white;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.125rem;
+        }
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-divine);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-divine);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: var(--dark-lighter);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-highlight {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            border: 2px solid var(--secondary);
+        }
+        
+        .feature-highlight h3,
+        .feature-highlight p {
+            color: white;
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background: var(--gradient-divine);
+            color: var(--dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-divine);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 60%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            z-index: 1;
+        }
+        
+        .step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .step p {
+            color: var(--dark-lighter);
+        }
+        
+        /* Pricing Section */
+        .pricing {
+            padding: 80px 2rem;
+            background: white;
+        }
+        
+        .pricing-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            border: 2px solid #fde68a;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+            background: var(--gradient-secondary);
+        }
+        
+        .pricing-card.featured * {
+            color: white !important;
+        }
+        
+        .pricing-card.featured::before {
+            content: '✨ RECOMENDADO';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-divine);
+            color: var(--dark);
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .plan-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-divine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+        }
+        
+        .pricing-card.featured .plan-price {
+            background: white;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .price-note {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .plan-features li {
+            padding: 0.75rem 0;
+            color: var(--dark-lighter);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features i.fa-check {
+            color: var(--success);
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+        
+        .plan-features i.fa-times {
+            color: #ef4444;
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+        
+        .btn-pricing {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 15px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .pricing-card.featured .btn-pricing {
+            background: white;
+            color: var(--secondary-dark);
+            border: none;
+        }
+        
+        .btn-pricing:hover {
+            background: var(--gradient-divine);
+            color: var(--dark);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.1);
+        }
+        
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem;
+            background: white;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: var(--light);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+        
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #fefce8;
+        }
+        
+        .faq-answer-content {
+            padding: 1.5rem;
+            color: var(--dark-lighter);
+            line-height: 1.8;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 2rem;
+            background: var(--gradient-hero);
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .cta p {
+            color: #e0f2fe;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button-primary {
+            background: var(--gradient-divine);
+            color: var(--dark);
+        }
+        
+        .cta-button-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .cta-button-secondary {
+            background: #25D366;
+            color: white;
+        }
+        
+        .cta-button-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+        
+        .cta-button i {
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-divine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-brand p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-section ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--primary-light);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+        
+        /* Floating Button */
+        .floating-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+        
+        .floating-button a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background: var(--gradient-divine);
+            color: var(--dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-button a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+        }
+        
+        .floating-button i {
+            font-size: 1.5rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 30px rgba(212, 175, 55, 0.6);
+            }
+        }
+        
+        /* Floating Elements */
+        .float-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(240, 217, 117, 0.1) 100%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .float-2 {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .float-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 10%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+            }
+            
+            .app-mockup {
+                max-width: 300px;
+            }
+            
+            .trust-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .trust-text {
+                text-align: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .floating-button a {
+                padding: 0.75rem 1rem;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">📖</span>
+                Consultor Bíblico IA
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="https://wa.me/5519981250530?text=Olá!%20Gostaria%20de%20conhecer%20o%20Consultor%20Bíblico%20IA" class="btn-nav" target="_blank">Falar Conosco</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="float-element float-1"></div>
+        <div class="float-element float-2"></div>
+        <div class="float-element float-3"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>A Palavra de Deus ao <span class="gradient-text">alcance de uma pergunta</span></h1>
+                <p>Consulte as Sagradas Escrituras com inteligência artificial especializada. Respostas precisas, fundamentadas e com contexto completo em segundos.</p>
+                
+                <div class="hero-badges">
+                    <div class="badge">
+                        <i class="fas fa-brain"></i>
+                        <span>IA Especializada</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-book-open"></i>
+                        <span>12.000+ Versículos</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-language"></i>
+                        <span>3 Traduções</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="https://falafit.github.io/biblia/" class="btn-hero btn-hero-primary" target="_blank">
+                        <i class="fas fa-play-circle"></i>
+                        Experimentar Grátis
+                    </a>
+                    <a href="#como-funciona" class="btn-hero btn-hero-secondary">
+                        Ver Como Funciona
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="app-mockup">
+                    <div class="app-screen">
+                        <div class="app-header">
+                            <span class="app-header-icon">📖</span>
+                            <div class="app-header-text">
+                                <h3>Consultor Bíblico IA</h3>
+                                <p>Sempre online</p>
+                            </div>
+                        </div>
+                        <div class="app-content">
+                            <div class="query-example">
+                                💬 O que Jesus disse sobre o amor ao próximo?
+                            </div>
+                            <div class="response-example">
+                                ✨ Jesus ensinou que amar o próximo como a si mesmo é um dos maiores mandamentos:<br><br>
+                                <span class="verse-ref-demo">📖 Mateus 22:39 - NVI</span><br><br>
+                                "E o segundo é semelhante a este: Amarás o teu próximo como a ti mesmo."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <div class="trust-card">
+                <div class="trust-content">
+                    <div class="trust-icon">📚</div>
+                    <div class="trust-text">
+                        <h3>Base de Conhecimento Completa</h3>
+                        <p>
+                            <strong>12.000+ versículos</strong> indexados das Sagradas Escrituras.<br>
+                            <strong>3 traduções</strong> oficiais: NVI, ACF e Almeida Atualizada.
+                        </p>
+                    </div>
+                    <div class="trust-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">12k+</div>
+                            <div class="stat-label">Versículos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Traduções</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features" id="recursos">
+        <div class="section-header">
+            <h2>Muito Mais que uma IA Comum</h2>
+            <p>Tecnologia de ponta especializada nas Sagradas Escrituras</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card feature-highlight">
+                <span class="feature-badge">🧠 DIFERENCIAL</span>
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>IA Especializada em Bíblia</h3>
+                <p>Não é um ChatGPT comum. Nosso sistema usa re-ranking avançado e prompts especializados com mais de 2.000 linhas para garantir precisão teológica absoluta.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3>Contexto Completo Clicável</h3>
+                <p>Clique em qualquer versículo citado e veja instantaneamente o contexto completo do capítulo, com os versículos anteriores e posteriores destacados.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>Precisão Extrema</h3>
+                <p>Sistema robusto de validação e re-ranking garante que cada resposta seja fundamentada corretamente nas Escrituras, sem interpretações equivocadas.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>3 Traduções Oficiais</h3>
+                <p>Acesso simultâneo às traduções NVI (Nova Versão Internacional), ACF (Almeida Corrigida Fiel) e Almeida Atualizada para comparação e estudo aprofundado.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Respostas Instantâneas</h3>
+                <p>Pergunte qualquer coisa sobre a Bíblia e receba respostas completas, fundamentadas e com referências em poucos segundos. Estude sem limites.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>12.000+ Versículos Indexados</h3>
+                <p>Base de conhecimento completa com todos os livros da Bíblia indexados e organizados para busca semântica inteligente.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="section-header">
+            <h2>Como Funciona</h2>
+            <p>Comece a consultar as Escrituras em 3 passos simples</p>
+        </div>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Acesse a Plataforma</h3>
+                <p>Clique em "Experimentar Grátis" e faça login com suas credenciais</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Faça sua Pergunta</h3>
+                <p>Digite ou fale sobre qualquer tema bíblico que deseja conhecer</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Receba Resposta Fundamentada</h3>
+                <p>Obtenha resposta completa com versículos, contexto e referências clicáveis</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pricing Section -->
+    <section class="pricing" id="planos">
+        <div class="section-header">
+            <h2>Escolha seu Plano</h2>
+            <p>Comece gratuitamente ou tenha acesso ilimitado</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <!-- FREE PLAN -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Grátis</h3>
+                <div class="plan-price">R$ 0<span>/mês</span></div>
+                <p class="price-note" style="color: var(--success);">✨ Para sempre!</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> <strong>1 consulta por dia</strong></li>
+                    <li><i class="fas fa-check"></i> Acesso às 3 traduções</li>
+                    <li><i class="fas fa-check"></i> Respostas fundamentadas</li>
+                    <li><i class="fas fa-check"></i> Contexto clicável</li>
+                    <li><i class="fas fa-check"></i> 12.000+ versículos</li>
+                    <li><i class="fas fa-times"></i> Consultas ilimitadas</li>
+                    <li><i class="fas fa-times"></i> Suporte prioritário</li>
+                </ul>
+                <a href="https://falafit.github.io/biblia/" class="btn-pricing" target="_blank">Começar Grátis</a>
+            </div>
+            
+            <!-- PREMIUM PLAN -->
+            <div class="pricing-card featured">
+                <h3 class="plan-name">Premium</h3>
+                <div class="plan-price">R$ 14,90<span>/mês</span></div>
+                <p class="price-note">💎 Estudo sem limites</p>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> <strong>Tudo do Grátis +</strong></li>
+                    <li><i class="fas fa-check"></i> <strong>Consultas ILIMITADAS</strong></li>
+                    <li><i class="fas fa-check"></i> <strong>Suporte prioritário</strong></li>
+                    <li><i class="fas fa-check"></i> IA especializada completa</li>
+                    <li><i class="fas fa-check"></i> Re-ranking avançado</li>
+                    <li><i class="fas fa-check"></i> Precisão máxima</li>
+                    <li><i class="fas fa-check"></i> Estudo aprofundado</li>
+                    <li><i class="fas fa-check"></i> Atualizações incluídas</li>
+                </ul>
+                <a href="https://wa.me/5519981250530?text=Olá!%20Quero%20assinar%20o%20plano%20Premium%20do%20Consultor%20Bíblico%20IA" class="btn-pricing" target="_blank">Assinar Premium</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="section-header">
+            <h2>Perguntas Frequentes</h2>
+            <p>Tire suas dúvidas sobre o Consultor Bíblico IA</p>
+        </div>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    O que torna o Consultor Bíblico IA diferente de um ChatGPT comum?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        O Consultor Bíblico IA foi desenvolvido especificamente para consultas bíblicas, utilizando tecnologias avançadas de IA especializada. Diferente do ChatGPT genérico, nosso sistema possui: (1) Base de dados com 12.000+ versículos indexados das Escrituras; (2) Sistema robusto de re-ranking que garante precisão nas citações; (3) Prompt system com mais de 2.000 linhas otimizado para teologia; (4) Validação automática de referências bíblicas; (5) Contexto completo clicável para cada versículo citado. Isso significa respostas muito mais precisas e fundamentadas nas Escrituras.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Como funciona o "contexto clicável" dos versículos?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Quando a IA cita um versículo na resposta (exemplo: João 3:16), você pode clicar sobre ele e um pop-up abrirá mostrando não apenas aquele versículo isolado, mas todo o contexto ao redor - os versículos anteriores e posteriores do mesmo capítulo. Isso permite que você entenda melhor a mensagem completa e evite interpretações fora de contexto. É como ter uma Bíblia interativa integrada às respostas!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Quais traduções da Bíblia estão disponíveis?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Trabalhamos com as 3 principais traduções em português: (1) NVI - Nova Versão Internacional (linguagem contemporânea); (2) ACF - Almeida Corrigida Fiel (tradução tradicional); (3) AA - Almeida Atualizada (revisão moderna). Você pode comparar as diferentes traduções para ter uma compreensão mais profunda das Escrituras.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    O plano gratuito tem alguma limitação além da 1 consulta por dia?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Não! O plano gratuito oferece acesso completo a todas as funcionalidades: IA especializada, 3 traduções, contexto clicável, 12.000+ versículos e respostas fundamentadas. A única diferença é que você pode fazer apenas 1 consulta por dia. É perfeito para quem quer conhecer o sistema antes de assinar o Premium.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Como é feita a validação das respostas para garantir precisão?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Utilizamos um sistema de múltiplas camadas de validação: (1) Busca semântica inteligente nos 12.000+ versículos indexados; (2) Re-ranking avançado que ordena os resultados por relevância teológica; (3) Prompt system especializado com mais de 2.000 linhas que instrui a IA a fundamentar cada afirmação; (4) Validação automática de referências bíblicas; (5) Sistema de contexto que garante que os versículos sejam citados corretamente. Isso resulta em precisão muito superior a ferramentas genéricas de IA.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Posso usar o Consultor Bíblico IA para estudos teológicos avançados?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sim! O sistema foi projetado tanto para iniciantes quanto para estudantes avançados de teologia. Com acesso às 3 principais traduções, contexto completo clicável e precisão garantida por tecnologia de ponta, você pode fazer perguntas complexas sobre doutrina, teologia sistemática, história bíblica, análise de textos originais e muito mais. No plano Premium, com consultas ilimitadas, você pode aprofundar-se sem restrições.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Como funciona o suporte prioritário do plano Premium?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Assinantes Premium têm acesso direto à nossa equipe via WhatsApp para tirar dúvidas, reportar problemas ou sugerir melhorias. Priorizamos atendimento a assinantes Premium com tempo de resposta máximo de 24 horas úteis. Também enviamos atualizações antecipadas sobre novos recursos e melhorias no sistema.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    Posso cancelar minha assinatura Premium a qualquer momento?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Sim! Não há fidelidade. Você pode cancelar sua assinatura Premium a qualquer momento entrando em contato via WhatsApp ou email. Após o cancelamento, você continuará tendo acesso Premium até o final do período já pago, e depois voltará automaticamente para o plano gratuito (1 consulta/dia).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Pronto para Estudar as Escrituras com Inteligência?</h2>
+            <p>Junte-se aos que já estão aprofundando seu conhecimento bíblico com tecnologia de ponta</p>
+            <div class="cta-buttons">
+                <a href="https://falafit.github.io/biblia/" class="cta-button cta-button-primary" target="_blank">
+                    <i class="fas fa-play-circle"></i>
+                    Experimentar Gratuitamente
+                </a>
+                <a href="https://wa.me/5519981250530?text=Olá!%20Gostaria%20de%20conhecer%20o%20Consultor%20Bíblico%20IA" class="cta-button cta-button-secondary" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Falar com Especialista
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>📖 Consultor Bíblico IA</h3>
+                <p>A tecnologia de inteligência artificial a serviço do estudo das Sagradas Escrituras. Respostas precisas, fundamentadas e sempre disponíveis.</p>
+                <p style="margin-top: 1rem;">
+                    <i class="fas fa-envelope"></i> 
+                    <a href="mailto:luisz.braghin@hotmail.com" style="color: #94a3b8; text-decoration: none;">luisz.braghin@hotmail.com</a>
+                </p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/luiszbraghin/" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/5519981250530" target="_blank" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Produto</h4>
+                <ul>
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#planos">Planos e Preços</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Empresa</h4>
+                <ul>
+                    <li><a href="#inicio">Sobre</a></li>
+                    <li><a href="mailto:luisz.braghin@hotmail.com">Contato</a></li>
+                    <li><a href="https://falafit.github.io/biblia/" target="_blank">Acessar Plataforma</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#faq">Central de Ajuda</a></li>
+                    <li><a href="https://wa.me/5519981250530" target="_blank">Falar Conosco</a></li>
+                    <li><a href="https://wa.me/5519981250530?text=Gostaria%20de%20reportar%20um%20problema" target="_blank">Reportar Problema</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Consultor Bíblico IA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Floating Button -->
+    <div class="floating-button">
+        <a href="https://falafit.github.io/biblia/" target="_blank">
+            <i class="fas fa-book-open"></i>
+            <span>Experimentar</span>
+        </a>
+    </div>
+    
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 2px 20px rgba(212, 175, 55, 0.1)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+            }
+        });
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const answer = button.nextElementSibling;
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.querySelector('.faq-question').classList.remove('active');
+                        item.querySelector('.faq-answer').classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                button.classList.toggle('active');
+                answer.classList.toggle('active');
+            });
+        });
+        
+        // Animate on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.feature-card, .step, .pricing-card, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
